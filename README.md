@@ -127,7 +127,7 @@ To use the TrustGraph CLI:
 
 ```
 . /usr/local/trustgraph/env/bin/activate
-export TRUSTGRAPH_TOKEN=tg_WHATEVER_TOKEN
+export TRUSTGRAPH_TOKEN=tg_SECRET_KEY_HERE
 ```
 
 Interesting post numbers are 3000 (Grafana) and 8888 (Workbench).
