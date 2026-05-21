@@ -145,3 +145,5 @@ respectively.
 ./update-config podman-compose 2.4.29
 ```
 
+And then make sure the number is set in the Pulumi.*.yaml config files.
+
