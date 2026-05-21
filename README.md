@@ -77,6 +77,9 @@ You can edit:
 - change `docker-compose.yaml` with whatever you want to deploy, or
 - change the version number in `init-script.sh` to match the version
   you are deploying
+- Note that iam-bootstrap-token should be a suitable secret token
+  that only you know.  It *must* have the `tg_` prefix so that it is
+  identified as an API key by TrustGraph.
 
 The docker-compose.yaml file was created using the TrustGraph config portal,
 so you can re-generate your own.  The only change was to delete the
@@ -124,6 +127,7 @@ To use the TrustGraph CLI:
 
 ```
 . /usr/local/trustgraph/env/bin/activate
+export TRUSTGRAPH_TOKEN=tg_SECRET_KEY_HERE
 ```
 
 Interesting post numbers are 3000 (Grafana) and 8888 (Workbench).
@@ -142,6 +146,8 @@ respectively.
 ## How the config was built
 
 ```
-./update-config podman-compose 2.2.24
+./update-config podman-compose 2.4.29
 ```
+
+And then make sure the number is set in the Pulumi.*.yaml config files.
 

@@ -14,7 +14,7 @@ const deployAsset = new pulumi.asset.FileAsset("../deploy.zip");
 
 ////////////////////////////////////////////////////////////////////////////
 
-export const bucket = new aws.s3.BucketV2(
+export const bucket = new aws.s3.Bucket(
     "bucket",
     {
         bucketPrefix: "init-resources",

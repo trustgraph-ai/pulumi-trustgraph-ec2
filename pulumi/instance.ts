@@ -9,7 +9,8 @@ import * as tls from "@pulumi/tls";
 import { vpc, pubSubnet } from './vpc';
 import { awsProvider } from './aws-provider';
 import {
-    prefix, tags, region, trustgraphVersion, volumeSize, ami
+    prefix, tags, region, trustgraphVersion, volumeSize, ami,
+    iamBootstrapToken,
 } from './config';
 import { secGroup } from './security-groups';
 import { address } from './address';
@@ -36,7 +37,8 @@ const userData = pulumi.all(
                 replace("%BUCKET%", bucket).
                 replace("%DEPLOY_KEY%", deployKey).
                 replace("%VERSION%", trustgraphVersion).
-                replace("%REGION%", region)
+                replace("%REGION%", region).
+                replace("%IAM_BOOTSTRAP_TOKEN%", iamBootstrapToken)
         )
 );
 

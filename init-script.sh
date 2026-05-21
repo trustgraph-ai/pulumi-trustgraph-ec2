@@ -38,6 +38,7 @@ deploy_key="%DEPLOY_KEY%"
 cd ${trustgraph}/deploy
 
 export AWS_DEFAULT_REGION="%REGION%"
+export IAM_BOOTSTRAP_TOKEN="%IAM_BOOTSTRAP_TOKEN%"
 
 aws s3 cp "s3://${bucket}/${deploy_key}" output.zip
 unzip -q output.zip
