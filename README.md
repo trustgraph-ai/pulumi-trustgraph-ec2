@@ -142,6 +142,6 @@ respectively.
 ## How the config was built
 
 ```
-./update-config podman-compose 2.2.24
+./update-config podman-compose 2.4.29
 ```
 
