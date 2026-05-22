@@ -7,4 +7,3 @@ config:
   trustgraph-aws-ec2:trustgraph-version: 2.4.29
   trustgraph-aws-ec2:volume-size: 100
   trustgraph-aws-ec2:ami: ami-00f46ccd1cbfb363e
-  trustgraph-aws-ec2:iam-bootstrap-token: tg_SECRET_KEY_HERE

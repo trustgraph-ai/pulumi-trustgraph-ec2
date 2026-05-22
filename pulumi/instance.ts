@@ -4,13 +4,13 @@
 import * as fs from 'fs';
 import * as aws from "@pulumi/aws";
 import * as pulumi from "@pulumi/pulumi";
+import * as random from "@pulumi/random";
 import * as tls from "@pulumi/tls";
 
 import { vpc, pubSubnet } from './vpc';
 import { awsProvider } from './aws-provider';
 import {
     prefix, tags, region, trustgraphVersion, volumeSize, ami,
-    iamBootstrapToken,
 } from './config';
 import { secGroup } from './security-groups';
 import { address } from './address';
@@ -26,19 +26,38 @@ const instanceType = "m7i.xlarge";
 
 ////////////////////////////////////////////////////////////////////////////
 
+export const iamBootstrapToken = new random.RandomPassword(
+    "iam-bootstrap-token",
+    {
+        length: 32,
+        special: false,
+    },
+);
+
+export const grafanaAdminPassword = new random.RandomPassword(
+    "grafana-admin-password",
+    {
+        length: 16,
+        special: true,
+        overrideSpecial: "!@#$%^&*",
+    },
+);
+
 const template = fs.readFileSync("../init-script.sh").toString();
 
 const userData = pulumi.all(
-    [bucket.bucket, deployObject.key]
+    [bucket.bucket, deployObject.key, iamBootstrapToken.result,
+     grafanaAdminPassword.result]
 ).apply(
-    ([bucket, deployKey]) =>
+    ([bucket, deployKey, token, grafanaPassword]) =>
         btoa(
             template.
                 replace("%BUCKET%", bucket).
                 replace("%DEPLOY_KEY%", deployKey).
                 replace("%VERSION%", trustgraphVersion).
                 replace("%REGION%", region).
-                replace("%IAM_BOOTSTRAP_TOKEN%", iamBootstrapToken)
+                replace("%IAM_BOOTSTRAP_TOKEN%", "tg_" + token).
+                replace("%GF_ADMIN_PASSWORD%", grafanaPassword)
         )
 );
 
