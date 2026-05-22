@@ -48,6 +48,4 @@ export const volumeSize = Number(get("volume-size"));
 // AMI ID
 export const ami = get("ami");
 
-// IAM bootstrap token
-export const iamBootstrapToken = get("iam-bootstrap-token");
 

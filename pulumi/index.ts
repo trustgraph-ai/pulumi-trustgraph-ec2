@@ -6,6 +6,7 @@ Entry point.
 ****************************************************************************/
 
 import * as fs from 'fs';
+import * as pulumi from "@pulumi/pulumi";
 
 //import { caCert, caKey } from './certs';
 
@@ -13,7 +14,7 @@ import * as fs from 'fs';
 //export const caPublic = caCert.certPem;
 //export const caPriv = caKey.privateKeyPem;
 
-import { sshKey } from './instance';
+import { sshKey, iamBootstrapToken, grafanaAdminPassword } from './instance';
 import { address as addr } from './address';
 
 sshKey.privateKeyOpenssh.apply(
@@ -34,4 +35,8 @@ sshKey.privateKeyOpenssh.apply(
 );
 
 export const address = addr.publicIp;
+
+export const iamToken = pulumi.interpolate`tg_${iamBootstrapToken.result}`;
+
+export const grafanaPassword = grafanaAdminPassword.result;
 

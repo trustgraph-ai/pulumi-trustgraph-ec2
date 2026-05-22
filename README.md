@@ -77,9 +77,12 @@ You can edit:
 - change `docker-compose.yaml` with whatever you want to deploy, or
 - change the version number in `init-script.sh` to match the version
   you are deploying
-- Note that iam-bootstrap-token should be a suitable secret token
-  that only you know.  It *must* have the `tg_` prefix so that it is
-  identified as an API key by TrustGraph.
+- The IAM bootstrap token and Grafana admin password are auto-generated
+  by Pulumi.  After deployment, retrieve them with:
+  ```
+  pulumi stack output iamToken --show-secrets
+  pulumi stack output grafanaPassword --show-secrets
+  ```
 
 The docker-compose.yaml file was created using the TrustGraph config portal,
 so you can re-generate your own.  The only change was to delete the
@@ -127,10 +130,12 @@ To use the TrustGraph CLI:
 
 ```
 . /usr/local/trustgraph/env/bin/activate
-export TRUSTGRAPH_TOKEN=tg_SECRET_KEY_HERE
+export TRUSTGRAPH_TOKEN=$(pulumi stack output iamToken --show-secrets -C pulumi)
 ```
 
-Interesting post numbers are 3000 (Grafana) and 8888 (Workbench).
+Interesting port numbers are 3000 (Grafana) and 8888 (Workbench).
+Login to Grafana with username `admin` and the password from
+`pulumi stack output grafanaPassword --show-secrets -C pulumi`.
 
 You can logout of SSH and login with port forwarding:
 
