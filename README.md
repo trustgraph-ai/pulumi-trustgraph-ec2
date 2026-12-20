@@ -26,7 +26,7 @@ Roadmap to deploy is:
 - Install Pulumi
 - Setup Pulumi
 - Configure your environment with AWS credentials
-- Modify the local configuration to do what you want
+- Generate the deployment configuration
 - Deploy
 - Use the system
 
@@ -70,25 +70,38 @@ and it will use the configuration in `Pulumi.analysis.yaml`.
 Standard AWS client configuration is used e.g. set `AWS_ACCESS_KEY_ID` and
 `AWS_SECRET_ACCESS_KEY` or `AWS_PROFILE`.
 
-## Modify the local configuration to do what you want
+## Generate the deployment configuration
 
-You can edit:
-- settings in `Pulumi.analysis.yaml`
-- change `docker-compose.yaml` with whatever you want to deploy, or
-- change the version number in `init-script.sh` to match the version
-  you are deploying
-- The IAM bootstrap token and Grafana admin password are auto-generated
-  by Pulumi.  After deployment, retrieve them with:
-  ```
-  pulumi stack output iamToken --show-secrets
-  pulumi stack output grafanaPassword --show-secrets
-  ```
+Generate `deploy.zip` using the TrustGraph cloud config tool:
 
-The docker-compose.yaml file was created using the TrustGraph config portal,
-so you can re-generate your own.  The only change was to delete the
-AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY references in the config
-file.  These aren't needed as this is running in an AWS instance, AWS
-metadata is used to configure credentials.
+```
+npx @trustgraph/cloud-config --platform aws-ec2
+```
+
+This fetches the latest stable TrustGraph configuration for AWS EC2
+(Podman Compose) from the TrustGraph configuration API. To use a specific
+version:
+
+```
+npx @trustgraph/cloud-config --platform aws-ec2 --version 2.11
+```
+
+Or to use the latest (possibly unstable) version:
+
+```
+npx @trustgraph/cloud-config --platform aws-ec2 --latest
+```
+
+## Configure Pulumi settings
+
+You can edit settings in `Pulumi.analysis.yaml`.
+
+The IAM bootstrap token and Grafana admin password are auto-generated
+by Pulumi.  After deployment, retrieve them with:
+```
+pulumi stack output iamToken --show-secrets
+pulumi stack output grafanaPassword --show-secrets
+```
 
 ## Deploy
 
@@ -151,8 +164,6 @@ respectively.
 ## How the config was built
 
 ```
-./update-config podman-compose 2.4.29
+npx @trustgraph/cloud-config --platform aws-ec2
 ```
-
-And then make sure the number is set in the Pulumi.*.yaml config files.
 
